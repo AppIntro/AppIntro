@@ -10,7 +10,10 @@ android {
     namespace = "com.github.appintro.example"
 
     defaultConfig {
-        minSdk = 23
+        minSdk =
+            libs.versions.min.sdk.version
+                .get()
+                .toInt()
         targetSdk =
             libs.versions.target.sdk.version
                 .get()
