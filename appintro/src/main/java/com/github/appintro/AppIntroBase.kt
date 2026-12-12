@@ -169,12 +169,10 @@ abstract class AppIntroBase :
         slideNumber: Int,
         required: Boolean = true,
     ) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (slideNumber <= 0) {
-                error("Invalid Slide Number: $slideNumber")
-            } else {
-                permissionsMap[slideNumber] = PermissionWrapper(permissions, slideNumber, required)
-            }
+        if (slideNumber <= 0) {
+            error("Invalid Slide Number: $slideNumber")
+        } else {
+            permissionsMap[slideNumber] = PermissionWrapper(permissions, slideNumber, required)
         }
     }
 
